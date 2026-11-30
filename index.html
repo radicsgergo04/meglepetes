@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe0ec">
+  <title>Lillának ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 12px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe0ec, #fff1f5, #ffd6e7);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,.96);
+      padding: 38px 24px;
+      border-radius: 30px;
+      text-align: center;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: 0 12px 42px rgba(216,140,166,.30);
+      position: relative;
+      z-index: 1;
+    }
+
+    .heart {
+      font-size: 64px;
+      animation: pulse 1.5s infinite;
+    }
+
+    h1 {
+      color: #e45b91;
+      font-size: clamp(28px, 8vw, 36px);
+      margin: 12px 0;
+    }
+
+    p {
+      color: #88536b;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      min-height: 58px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 30px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yes {
+      background: #ed79a6;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(237,121,166,.25);
+    }
+
+    #no {
+      background: #eeeeee;
+      color: #777;
+      position: relative;
+      cursor: default;
+      touch-action: none;
+    }
+
+    #message {
+      color: #e45b91;
+      font-size: 19px;
+      line-height: 1.5;
+      margin-top: 24px;
+      font-weight: bold;
+      min-height: 1.5em;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #c17b99;
+      margin-top: 24px;
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.13); }
+    }
+
+    @media (max-width: 360px) {
+      .card { padding: 30px 16px; }
+      .buttons { gap: 8px; }
+      button { padding: 14px 15px; font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart" aria-hidden="true">❤️</div>
+    <h1>Lilla</h1>
+
+    <p>
+      Remélem, tudod, hogy a mai nap is
+      csodás és gyönyörű vagy! ❤️
+    </p>
+
+    <p>Ugye tudod? 😊</p>
+
+    <div class="buttons">
+      <button id="yes" type="button">Tudom ❤️</button>
+      <button id="no" type="button" aria-label="Nem tudom – ez a gomb mindig elugrik">Nem tudom 🙈</button>
+    </div>
+
+    <div id="message" aria-live="polite"></div>
+    <div class="small">Egy kis meglepetés neked 💕</div>
+  </main>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    function moveNoButton() {
+      const margin = 12;
+      const maxX = Math.max(margin, window.innerWidth - noButton.offsetWidth - margin);
+      const maxY = Math.max(margin, window.innerHeight - noButton.offsetHeight - margin);
+
+      noButton.style.position = "fixed";
+      noButton.style.left = `${margin + Math.random() * (maxX - margin)}px`;
+      noButton.style.top = `${margin + Math.random() * (maxY - margin)}px`;
+      noButton.style.zIndex = "5";
+    }
+
+    // Egéren már rámutatáskor, érintőképernyőn pedig érintéskor elugrik.
+    noButton.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") moveNoButton();
+    });
+
+    noButton.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    noButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    yesButton.addEventListener("click", () => {
+      message.textContent = "Csak gondoltam, emlékeztetlek rá, hátha ma még nem mondta senki. ❤️🥰";
+    });
+
+    window.addEventListener("resize", () => {
+      if (noButton.style.position === "fixed") moveNoButton();
+    });
+  </script>
+</body>
+</html>

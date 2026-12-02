@@ -1,180 +1,143 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffe0ec">
-  <title>Lillának ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 12px;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ffe0ec, #fff1f5, #ffd6e7);
-      overflow: hidden;
-    }
-
-    .card {
-      background: rgba(255,255,255,.96);
-      padding: 38px 24px;
-      border-radius: 30px;
-      text-align: center;
-      width: 100%;
-      max-width: 430px;
-      box-shadow: 0 12px 42px rgba(216,140,166,.30);
-      position: relative;
-      z-index: 1;
-    }
-
-    .heart {
-      font-size: 64px;
-      animation: pulse 1.5s infinite;
-    }
-
-    h1 {
-      color: #e45b91;
-      font-size: clamp(28px, 8vw, 36px);
-      margin: 12px 0;
-    }
-
-    p {
-      color: #88536b;
-      font-size: 19px;
-      line-height: 1.6;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 30px;
-      min-height: 58px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 30px;
-      padding: 15px 20px;
-      font-size: 16px;
-      font-weight: bold;
-      white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    #yes {
-      background: #ed79a6;
-      color: white;
-      cursor: pointer;
-      box-shadow: 0 5px 14px rgba(237,121,166,.25);
-    }
-
-    #no {
-      background: #eeeeee;
-      color: #777;
-      position: relative;
-      cursor: default;
-      touch-action: none;
-    }
-
-    #message {
-      color: #e45b91;
-      font-size: 19px;
-      line-height: 1.5;
-      margin-top: 24px;
-      font-weight: bold;
-      min-height: 1.5em;
-    }
-
-    .small {
-      font-size: 13px;
-      color: #c17b99;
-      margin-top: 24px;
-    }
-
-    @keyframes pulse {
-      50% { transform: scale(1.13); }
-    }
-
-    @media (max-width: 360px) {
-      .card { padding: 30px 16px; }
-      .buttons { gap: 8px; }
-      button { padding: 14px 15px; font-size: 15px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ed">
+<title>Lilla – egy apró meglepetés</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100svh; padding: 24px 18px;
+    display: grid; place-items: center;
+    background: #f7f3ed; color: #33312f;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  main { width: min(100%, 390px); text-align: center; }
+  .eyebrow {
+    margin: 0 0 12px; color: #9a817b;
+    font: 11px/1.4 Arial, sans-serif; letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0; font-size: clamp(42px, 12vw, 56px); font-weight: 400; letter-spacing: -.04em; }
+  .intro {
+    margin: 14px auto 30px; max-width: 290px;
+    color: #77706b; font: 15px/1.7 Arial, sans-serif;
+  }
+  .scratch-card {
+    position: relative; width: 100%; aspect-ratio: 1.18 / 1;
+    overflow: hidden; border-radius: 4px;
+    background: #fffdf9; border: 1px solid #e8dfd5;
+    box-shadow: 0 14px 35px rgba(66, 50, 39, .07);
+    touch-action: none; user-select: none;
+  }
+  .message {
+    position: absolute; inset: 0; padding: 28px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .message .mark { color: #b78379; font: 32px Arial, sans-serif; margin-bottom: 15px; }
+  .message strong { max-width: 270px; font-size: clamp(22px, 6vw, 27px); line-height: 1.4; font-weight: 400; }
+  .message span { margin-top: 15px; color: #8d817a; font: 13px/1.6 Arial, sans-serif; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hint { margin: 18px 0 0; color: #958780; font: 12px Arial, sans-serif; letter-spacing: .04em; }
+  .reset {
+    margin-top: 22px; padding: 9px 15px; border: 1px solid #d9cbc1;
+    border-radius: 99px; background: transparent; color: #766861;
+    font: 12px Arial, sans-serif;
+  }
+  .signature { margin-top: 34px; color: #b1a39b; font: 11px Arial, sans-serif; letter-spacing: .08em; }
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="heart" aria-hidden="true">❤️</div>
-    <h1>Lilla</h1>
+<main>
+  <p class="eyebrow">egy apró meglepetés</p>
+  <h1>Lilla</h1>
+  <p class="intro">Van itt neked valami. Kapard le és nézd meg.</p>
 
-    <p>
-      Remélem, tudod, hogy a mai nap is
-      csodás és gyönyörű vagy! ❤️
-    </p>
-
-    <p>Ugye tudod? 😊</p>
-
-    <div class="buttons">
-      <button id="yes" type="button">Tudom ❤️</button>
-      <button id="no" type="button" aria-label="Nem tudom – ez a gomb mindig elugrik">Nem tudom 🙈</button>
+  <div class="scratch-card" id="card">
+    <div class="message">
+      <div class="mark">♡</div>
+      <strong>Remélem, ma is eszedbe jut, milyen különleges vagy.</strong>
+      <span>Valaki most is mosolyog, ha rád gondol.</span>
     </div>
+    <canvas id="scratch"></canvas>
+  </div>
 
-    <div id="message" aria-live="polite"></div>
-    <div class="small">Egy kis meglepetés neked 💕</div>
-  </main>
+  <p class="hint" id="hint">Húzd végig az ujjad a kártyán</p>
+  <button class="reset" id="reset" type="button">Újrakezdés</button>
+</main>
+<script>
+const card = document.getElementById("card");
+const canvas = document.getElementById("scratch");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const hint = document.getElementById("hint");
+let drawing = false, revealed = false, last = null;
 
-  <script>
-    const noButton = document.getElementById("no");
-    const yesButton = document.getElementById("yes");
-    const message = document.getElementById("message");
-
-    function moveNoButton() {
-      const margin = 12;
-      const maxX = Math.max(margin, window.innerWidth - noButton.offsetWidth - margin);
-      const maxY = Math.max(margin, window.innerHeight - noButton.offsetHeight - margin);
-
-      noButton.style.position = "fixed";
-      noButton.style.left = `${margin + Math.random() * (maxX - margin)}px`;
-      noButton.style.top = `${margin + Math.random() * (maxY - margin)}px`;
-      noButton.style.zIndex = "5";
-    }
-
-    // Egéren már rámutatáskor, érintőképernyőn pedig érintéskor elugrik.
-    noButton.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") moveNoButton();
-    });
-
-    noButton.addEventListener("pointerdown", (event) => {
-      event.preventDefault();
-      moveNoButton();
-    });
-
-    noButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      moveNoButton();
-    });
-
-    yesButton.addEventListener("click", () => {
-      message.textContent = "Csak gondoltam, emlékeztetlek rá, hátha ma még nem mondta senki. ❤️🥰";
-    });
-
-    window.addEventListener("resize", () => {
-      if (noButton.style.position === "fixed") moveNoButton();
-    });
-  </script>
+function paintCover() {
+  const rect = card.getBoundingClientRect();
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#cbb8ad";
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.strokeStyle = "rgba(255,255,255,.55)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(13, 13, rect.width - 26, rect.height - 26);
+  ctx.fillStyle = "#fffaf5";
+  ctx.textAlign = "center";
+  ctx.font = "12px Arial";
+  ctx.fillText("KAPARJ LE", rect.width / 2, rect.height / 2 + 4);
+  canvas.style.opacity = "1";
+  canvas.style.transition = "none";
+  revealed = false;
+  hint.textContent = "Húzd végig az ujjad a kártyán";
+}
+function point(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function scratch(e) {
+  if (!drawing || revealed) return;
+  const p = point(e);
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineWidth = 34; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath();
+  if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); }
+  else { ctx.arc(p.x, p.y, 17, 0, Math.PI * 2); }
+  ctx.stroke(); last = p;
+}
+function start(e) {
+  if (revealed) return;
+  drawing = true; last = null;
+  if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  scratch(e); e.preventDefault();
+}
+function finish() {
+  if (!drawing) return;
+  drawing = false; last = null;
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let erased = 0, total = 0;
+  for (let i = 3; i < pixels.length; i += 16) {
+    total++;
+    if (pixels[i] < 80) erased++;
+  }
+  if (erased / total > .4) {
+    revealed = true;
+    canvas.style.transition = "opacity .5s ease";
+    canvas.style.opacity = "0";
+    hint.textContent = "Remélem, mosolyt csalt az arcodra. ♡";
+  }
+}
+canvas.addEventListener("pointerdown", start);
+canvas.addEventListener("pointermove", scratch);
+canvas.addEventListener("pointerup", finish);
+canvas.addEventListener("pointercancel", finish);
+canvas.addEventListener("lostpointercapture", finish);
+document.getElementById("reset").addEventListener("click", paintCover);
+window.addEventListener("resize", paintCover);
+paintCover();
+</script>
 </body>
 </html>

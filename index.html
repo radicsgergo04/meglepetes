@@ -1,143 +1,61 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f3ed">
-<title>Lilla – egy apró meglepetés</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100svh; padding: 24px 18px;
-    display: grid; place-items: center;
-    background: #f7f3ed; color: #33312f;
-    font-family: Georgia, "Times New Roman", serif;
-  }
-  main { width: min(100%, 390px); text-align: center; }
-  .eyebrow {
-    margin: 0 0 12px; color: #9a817b;
-    font: 11px/1.4 Arial, sans-serif; letter-spacing: .22em;
-    text-transform: uppercase;
-  }
-  h1 { margin: 0; font-size: clamp(42px, 12vw, 56px); font-weight: 400; letter-spacing: -.04em; }
-  .intro {
-    margin: 14px auto 30px; max-width: 290px;
-    color: #77706b; font: 15px/1.7 Arial, sans-serif;
-  }
-  .scratch-card {
-    position: relative; width: 100%; aspect-ratio: 1.18 / 1;
-    overflow: hidden; border-radius: 4px;
-    background: #fffdf9; border: 1px solid #e8dfd5;
-    box-shadow: 0 14px 35px rgba(66, 50, 39, .07);
-    touch-action: none; user-select: none;
-  }
-  .message {
-    position: absolute; inset: 0; padding: 28px;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-  }
-  .message .mark { color: #b78379; font: 32px Arial, sans-serif; margin-bottom: 15px; }
-  .message strong { max-width: 270px; font-size: clamp(22px, 6vw, 27px); line-height: 1.4; font-weight: 400; }
-  .message span { margin-top: 15px; color: #8d817a; font: 13px/1.6 Arial, sans-serif; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  .hint { margin: 18px 0 0; color: #958780; font: 12px Arial, sans-serif; letter-spacing: .04em; }
-  .reset {
-    margin-top: 22px; padding: 9px 15px; border: 1px solid #d9cbc1;
-    border-radius: 99px; background: transparent; color: #766861;
-    font: 12px Arial, sans-serif;
-  }
-  .signature { margin-top: 34px; color: #b1a39b; font: 11px Arial, sans-serif; letter-spacing: .08em; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf5f2">
+  <title>Lillának</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: #fbf5f2; color: #51413f;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      width: min(100%, 440px); text-align: center; padding: 42px 28px;
+      background: #fffdfa; border: 1px solid #efdfda; border-radius: 22px;
+      box-shadow: 0 14px 40px rgba(80, 57, 48, .07);
+    }
+    .eyebrow {
+      margin: 0 0 16px; color: #b18483; font: 11px/1.4 Arial, sans-serif;
+      letter-spacing: .22em; text-transform: uppercase;
+    }
+    h1 { margin: 0 0 24px; font-size: 32px; font-weight: 400; }
+    .message {
+      min-height: 150px; display: grid; place-items: center;
+      margin: 0 auto 28px; color: #665552; font-size: 19px;
+      line-height: 1.7; transition: opacity .2s ease;
+    }
+    button {
+      border: 0; border-radius: 999px; padding: 14px 24px;
+      background: #bd9290; color: white; font: 14px Arial, sans-serif;
+      letter-spacing: .04em; cursor: pointer;
+    }
+    button:hover { background: #aa7e7d; }
+    .hint { margin: 20px 0 0; color: #b09f9b; font: 12px Arial, sans-serif; }
+  </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">egy apró meglepetés</p>
-  <h1>Lilla</h1>
-  <p class="intro">Van itt neked valami. Kapard le és nézd meg.</p>
-
-  <div class="scratch-card" id="card">
-    <div class="message">
-      <div class="mark">♡</div>
-      <strong>Remélem, ma is eszedbe jut, milyen különleges vagy.</strong>
-      <span>Valaki most is mosolyog, ha rád gondol.</span>
-    </div>
-    <canvas id="scratch"></canvas>
-  </div>
-
-  <p class="hint" id="hint">Húzd végig az ujjad a kártyán</p>
-  <button class="reset" id="reset" type="button">Újrakezdés</button>
-</main>
-<script>
-const card = document.getElementById("card");
-const canvas = document.getElementById("scratch");
-const ctx = canvas.getContext("2d", { willReadFrequently: true });
-const hint = document.getElementById("hint");
-let drawing = false, revealed = false, last = null;
-
-function paintCover() {
-  const rect = card.getBoundingClientRect();
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.width = Math.round(rect.width * dpr);
-  canvas.height = Math.round(rect.height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.globalCompositeOperation = "source-over";
-  ctx.fillStyle = "#cbb8ad";
-  ctx.fillRect(0, 0, rect.width, rect.height);
-  ctx.strokeStyle = "rgba(255,255,255,.55)";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(13, 13, rect.width - 26, rect.height - 26);
-  ctx.fillStyle = "#fffaf5";
-  ctx.textAlign = "center";
-  ctx.font = "12px Arial";
-  ctx.fillText("KAPARJ LE", rect.width / 2, rect.height / 2 + 4);
-  canvas.style.opacity = "1";
-  canvas.style.transition = "none";
-  revealed = false;
-  hint.textContent = "Húzd végig az ujjad a kártyán";
-}
-function point(e) {
-  const r = canvas.getBoundingClientRect();
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
-}
-function scratch(e) {
-  if (!drawing || revealed) return;
-  const p = point(e);
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.lineWidth = 34; ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.beginPath();
-  if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); }
-  else { ctx.arc(p.x, p.y, 17, 0, Math.PI * 2); }
-  ctx.stroke(); last = p;
-}
-function start(e) {
-  if (revealed) return;
-  drawing = true; last = null;
-  if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-  scratch(e); e.preventDefault();
-}
-function finish() {
-  if (!drawing) return;
-  drawing = false; last = null;
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-  let erased = 0, total = 0;
-  for (let i = 3; i < pixels.length; i += 16) {
-    total++;
-    if (pixels[i] < 80) erased++;
-  }
-  if (erased / total > .4) {
-    revealed = true;
-    canvas.style.transition = "opacity .5s ease";
-    canvas.style.opacity = "0";
-    hint.textContent = "Remélem, mosolyt csalt az arcodra. ♡";
-  }
-}
-canvas.addEventListener("pointerdown", start);
-canvas.addEventListener("pointermove", scratch);
-canvas.addEventListener("pointerup", finish);
-canvas.addEventListener("pointercancel", finish);
-canvas.addEventListener("lostpointercapture", finish);
-document.getElementById("reset").addEventListener("click", paintCover);
-window.addEventListener("resize", paintCover);
-paintCover();
-</script>
+  <main>
+    <p class="eyebrow">egy kis mosoly neked</p>
+    <h1>Lilla</h1>
+    <p class="message" id="message" aria-live="polite">Remélem, tudod, hogy már attól jobb kedvem lesz, ha csak eszembe jutsz.</p>
+    <button id="next" type="button">Még egy kedves üzenet</button>
+    <p class="hint">Csak mert megérdemled. ♡</p>
+  </main>
+  <script>
+    const messages = ['Remélem, tudod, hogy már attól jobb kedvem lesz, ha csak eszembe jutsz.', 'Van benned valami, amitől még egy teljesen átlagos nap is különlegesebbnek tűnik.', 'Ha most mosolyogsz, akkor már megérte ezt az egész kis oldalt elkészítenem.', 'Nem kell különleges alkalom ahhoz, hogy elmondjam: nagyon örülök, hogy vagy nekem.', 'Ha küldhetnék neked most valamit, az egy nagy ölelés lenne, mellé pedig egy emlékeztető, hogy mennyire aranyos vagy.'];
+    let current = 0;
+    const message = document.getElementById("message");
+    document.getElementById("next").addEventListener("click", () => {
+      current = (current + 1) % messages.length;
+      message.style.opacity = "0";
+      window.setTimeout(() => {
+        message.textContent = messages[current];
+        message.style.opacity = "1";
+      }, 180);
+    });
+  </script>
 </body>
 </html>
